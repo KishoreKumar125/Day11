@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Const Object Freeze</title>
+</head>
+<body>
+
+    <h2>Const Object and Object.freeze()</h2>
+
+    <p id="output"></p>
+
+
+    <script>
+        const student = {
+            name: "Kishore",
+            age: 20,
+            address: {
+                city: "Salem",
+                state: "Tamil Nadu"
+            }
+        };
+
+        // Freeze nested object
+        Object.freeze(student.address);
+
+        // Freeze main object
+        Object.freeze(student);
+
+        // Try to change values
+        student.name = "Rahul";
+        student.age = 21;
+        student.address.city = "Chennai";
+
+        // Display output
+        document.getElementById("output").innerHTML =
+            "Name: " + student.name + "<br>" +
+            "Age: " + student.age + "<br>" +
+            "City: " + student.address.city + "<br>" +
+            "State: " + student.address.state;
+ 
+ </script>
+
+
+
+
+<ol>
+<p>1.const prevents reassignment of a variable, but it does not make an object immutable.</p>
+<p>2.We can change the object's properties even when it is declared using const.</p>
+<p>3.We can add, update, or delete properties inside a const object.</p>
+<p>4.Object.freeze() prevents adding, deleting, or modifying an object's top-level properties.</p>
+<p>5.Object.freeze() is shallow, so nested objects can still be modified unless they are frozen separately.</p>
+</ol>
+</body>
+</html>
